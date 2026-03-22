@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Imaging Diagnostic Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #eef6fb, #dbeafe);
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 18px 36px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 36px auto;
+            padding: 0 20px;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 22px;
+            padding: 34px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 38px;
+            color: #0f172a;
+        }
+
+        .header p {
+            margin-top: 10px;
+            color: #475569;
+            font-size: 16px;
+        }
+
+        .upload-box {
+            background: #f8fafc;
+            border: 1px dashed #93c5fd;
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #0284c7, #2563eb);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3);
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .image-panel,
+        .info-panel {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .panel-title {
+            margin: 0 0 16px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .image-frame {
+            width: 100%;
+            min-height: 420px;
+            background: #0b1220;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+
+        .image-frame img {
+            max-width: 100%;
+            max-height: 560px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .badge-normal {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-pneumonia {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-tb {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .metric-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .warning {
+            margin-top: 16px;
+            background: #fff7ed;
+            border: 1px solid #fdba74;
+            color: #9a3412;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 600;
+        }
+
+        .note {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 960px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .image-frame {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">Medical Imaging Diagnostic Portal</div>
+
+    <div class="container">
+        <div class="main-card">
+            <div class="header">
+                <h1>Chest X-ray AI Analysis</h1>
+                <p>Upload a frontal chest radiograph (.png, .jpg, .jpeg, .webp) for AI-assisted screening and lesion
+                    visualization.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="upload-box">
+                <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp" required>
+                <br>
+                <button type="submit">Upload & Analyze</button>
+            </form>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if result %}
+            <div class="result-grid">
+                <div class="image-panel">
+                    <h2 class="panel-title">AI Highlighted X-ray</h2>
+                    <div class="image-frame">
+                        <img src="{{ url_for('uploaded_file', filename=result.result_image_path) }}"
+                            alt="AI Result Image">
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    {% if result.pred_label == "NORMAL" %}
+                    <div class="status-badge badge-normal">Prediction: Normal</div>
+                    {% elif result.pred_label == "PNEUMONIA" %}
+                    <div class="status-badge badge-pneumonia">Prediction: Pneumonia</div>
+                    {% else %}
+                    <div class="status-badge badge-tb">Prediction: Tuberculosis</div>
+                    {% endif %}
+
+                    <div class="metric-card">
+                        <div class="metric-label">Confidence Score</div>
+                        <div class="metric-value">{{ result.confidence }}%</div>
+                    </div>
+
+                    {% if result.warning %}
+                    <div class="warning">{{ result.warning }}</div>
+                    {% endif %}
+
+                    <div class="note">
+                        The displayed image includes AI-based visual attention and a suspected lesion region for
+                        interpretability. This output is intended for research/demo use and should not replace clinical
+                        diagnosis.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="footer-note">
+                AI-assisted chest radiograph interpretation • Educational / Research Use
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
